@@ -1,5 +1,6 @@
 import type { PublicUser } from "../user/repository";
 import type { ReturnCategoryData } from "../category/repository";
+import type { Comment } from "../comment/entity";
 
 export interface Post {
 	id: number;
@@ -7,4 +8,5 @@ export interface Post {
 	content: string;
 	category: ReturnCategoryData;
 	author: PublicUser;
+	comments?: Comment[];
 }

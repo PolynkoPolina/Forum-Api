@@ -8,9 +8,9 @@ export function createPostRepository(
 ): PostRepository {
 	return {
 		async getAll(category, take) {
-			let query = db.orm.public.Post
-            .include("category")
-            .include("author");
+			let query = db.orm.public.Post.include("category")
+				.include("author")
+				.include("comments", (query) => query.include("author"));
 
 			if (category) {
 				const foundCategory = await db.orm.public.Category.where({
@@ -37,15 +37,27 @@ export function createPostRepository(
 		async getById(id) {
 			const post = await db.orm.public.Post.include("category")
 				.include("author")
+				.include("comments", (query) => query.include("author"))
 				.where({ id: Number(id) })
 				.first();
+
 			if (!post) {
 				return null;
 			}
+
 			const { password, ...publicAuthor } = post.author;
+
 			return {
 				...post,
 				author: publicAuthor,
+				comments: post.comments.map((comment) => {
+					const { password, ...publicCommentAuthor } = comment.author;
+
+					return {
+						...comment,
+						author: publicCommentAuthor,
+					};
+				}),
 			};
 		},
 

@@ -1,5 +1,20 @@
 // use prisma-8
 
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  posts Post[]
+}
+
+model Comment {
+  id        Int @id @default(autoincrement())
+  content   String
+  postId    Int
+  authorId  Int
+  createdAt TimestamptzJsDate() @default(now())
+  post      Post @relation(fields: [postId], references: [id])
+  author    User @relation(fields: [authorId], references: [id])
+}
 
 model Post {
   id         Int      @id @default(autoincrement())
@@ -9,12 +24,7 @@ model Post {
   category   Category @relation(fields: [categoryId], references: [id])
   authorId   Int
   author     User @relation(fields: [authorId], references: [id])
-}
-
-model Category {
-  id    Int    @id @default(autoincrement())
-  name  String @unique
-  posts Post[]
+  comments   Comment[]
 }
 
 model User {
@@ -23,6 +33,7 @@ model User {
   password  String
   posts     Post[]
   refreshSessions RefreshSession[]
+  comments  Comment[]
 }
 
 model RefreshSession{

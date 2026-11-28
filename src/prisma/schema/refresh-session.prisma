@@ -1,0 +1,10 @@
+// use prisma-8
+
+// model RefreshSession{
+//   id         Int  @id @default(autoincrement())
+//   userId     Int
+//   user       User @relation(fields:[userId], references: [id])
+//   tokenHash  String
+//   expiresIn  TimestamptzJsDate()
+//   createdAt  TimestamptzJsDate() @default(now())
+// }
