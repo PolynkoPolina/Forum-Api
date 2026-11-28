@@ -1,3 +1,5 @@
+import "dotenv/config";
+
 function required(field: string) {
 	const value = process.env[field];
 	if (!value) throw new Error(`${field} is not configured`);
